@@ -14,6 +14,8 @@ img{
     color: green;
     border-radius: 3%;
     font-family: Arial;
+    padding: 0%;
+    
 }
 #pontok p{
     color: red;
@@ -27,11 +29,8 @@ input{
     width: 20%;
 }
 @media(max-width:850px){
-    #kepek{
-        display: flex;
-        flex-direction: column;
-    }
     #container{
         font-size: 70%;
+        width: 90%;
     }
 }
