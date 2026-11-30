@@ -26,3 +26,12 @@ div{
 input{
     width: 20%;
 }
+@media(max-width:850px){
+    #kepek{
+        display: flex;
+        flex-direction: column;
+    }
+    #container{
+        font-size: 70%;
+    }
+}
