@@ -1,9 +1,16 @@
+let felhasznalo =[
+    {
+        nev : "superadmin",
+        email : "superadmin@admin.hu",
+        nyeresSzam : 0
+    }
+]
 let jatekosPont = 0
 let gepPont = 0
 let jatekosNev 
 let email 
 let vegsoEredmeny
-function ellenorzes(){
+function regisztralas(){
     jatekosNev = document.getElementById("jatekosNev").value
     email = document.getElementById("email").value
     if (!email.includes("@") || !email.includes(".")) {
@@ -22,6 +29,9 @@ function ellenorzes(){
         document.getElementById('hibaUzenet').innerHTML = "Jók az adataid."
         document.getElementById("kepek").style.pointerEvents = "auto"
     }
+}
+function bejelentkezes(){
+
 }
 document.getElementById("kepek").style.pointerEvents = "none"
 function jatek(elem){
