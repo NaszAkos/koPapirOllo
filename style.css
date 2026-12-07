@@ -31,7 +31,7 @@ div{
     }
 }
 @media(max-width:650px){
-img{
+    img{
         width: 10vw;
     }
 }
