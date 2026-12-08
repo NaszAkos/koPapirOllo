@@ -12,32 +12,37 @@ let felhasznalok = [
     }
 ]
 function regisztralas() {
-    jatekosNev = document.getElementById("jatekosNev").value
-    email = document.getElementById("email").value
-    if (!/^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/.test(jatekosNev)) {
-        document.getElementById("uzenet").innerHTML = "A név csak betűket tartalmazhat és 8-20 karakteres lehet!"
-    }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        document.getElementById("uzenet").innerHTML = "Hibás email cím!"
-    }
-    else {
-        let letezik = false
-        for (let i = 0; i < felhasznalok.length; i++) {
-            if (felhasznalok[i].nev == jatekosNev || felhasznalok[i].email == email) {
-                letezik = true
-            }
+    try{
+        jatekosNev = document.getElementById("jatekosNev").value
+        email = document.getElementById("email").value
+        if (!/^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/.test(jatekosNev)) {
+            throw new Error("A név csak betűket tartalmazhat és 8-20 karakteres lehet!")
         }
-        if (letezik) {
-            document.getElementById("uzenet").innerHTML = "Ez a név vagy email cím már foglalt"
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            throw new Error("Hibás email cím!")
         }
         else {
-            felhasznalok.push({
-                nev: jatekosNev,
-                email: email,
-                nyeresSzam: 0
-            })
-            document.getElementById("uzenet").innerHTML = "Sikeres regisztráció!"
+            let letezik = false
+            for (let i = 0; i < felhasznalok.length; i++) {
+                if (felhasznalok[i].nev == jatekosNev || felhasznalok[i].email == email) {
+                    letezik = true
+                }
+            }
+            if (letezik) {
+                throw new Error("Ez a név vagy email cím már foglalt")
+            }
+            else {
+                felhasznalok.push({
+                    nev: jatekosNev,
+                    email: email,
+                    nyeresSzam: 0
+                })
+                document.getElementById("uzenet").innerHTML = "Sikeres regisztráció!"
+            }
         }
+    }
+    catch(hiba){
+        document.getElementById("uzenet").innerHTML = "Hiba van: " + hiba.message
     }
 }
 function belepes() {
