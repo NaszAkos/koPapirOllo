@@ -2,7 +2,7 @@
     display: flex;
 }
 img{
-    width: 7vw;
+    width: 6vw;
     margin: auto;
 }
 #container{
@@ -21,6 +21,9 @@ img{
 }
 div{
     padding-top: 1%;
+}
+#urlap p{
+    margin-bottom: 0px;
 }
 @media(max-width:1400px){
     #container{

@@ -11,7 +11,7 @@ let felhasznalok = [
         nyeresSzam: 0
     }
 ]
-function regisztracio() {
+function regisztralas() {
     jatekosNev = document.getElementById("jatekosNev").value
     email = document.getElementById("email").value
     if (!/^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/.test(jatekosNev)) {
@@ -53,13 +53,14 @@ function belepes() {
     }
     if (talalat) {
         document.getElementById("uzenet").innerHTML = "Sikeres belépés"
+        document.getElementById("kepek").style.pointerEvents = "auto"
     }
     else {
         document.getElementById("uzenet").innerHTML = "Nincs ilyen felhasználó"
+        document.getElementById("kepek").style.pointerEvents = "none"
     }
 }
 function jatek(elem) {
-
     if (bejelentkezettFelhasznalo == null) {
         document.getElementById("uzenet").innerHTML = "Először jelentkezz be"
         return
