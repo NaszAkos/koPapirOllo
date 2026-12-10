@@ -124,9 +124,9 @@ function jatek(elem) {
     document.getElementById("eredmenyH1").innerHTML = `Eredmény: ${eredmeny}`
     console.log(`Játékos választása: ${elem}, a gép választása: ${gepValasztas}`)
     console.log(`Az eredmény: ${eredmeny}`)
-    if (jatekosPont == 10) {
-        document.getElementById("uzenet").innerHTML = bejelentkezettFelhasznalo.nev + " nyert"
+    if (jatekosPont >= 10) {
         bejelentkezettFelhasznalo.nyeresSzam++
+        document.getElementById("uzenet").innerHTML = bejelentkezettFelhasznalo.nev + " nyert, eddigi nyerések száma: " +bejelentkezettFelhasznalo.nyeresSzam
         jatekosPont = 0
         gepPont = 0
         document.getElementById("jatekosPontja").innerHTML = jatekosPont
